@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gpucrunch"
+dynamic = ["version"]
+description = "Big loops on your GPU in one line, up to 28 digits, and turn-taking for the agents sharing your computer"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+authors = [{ name = "Lola Rosa Martinez" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["gpu", "cuda", "extended precision", "quad-double", "monte carlo", "search", "scheduler", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: GPU :: NVIDIA CUDA",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+cuda13 = ["cupy-cuda13x", "nvidia-cuda-nvrtc>=13,<14", "nvidia-cuda-runtime>=13,<14"]
+cuda12 = ["cupy-cuda12x", "nvidia-cuda-nvrtc>=12,<13", "nvidia-cuda-runtime>=12,<13"]
+test = ["pytest", "mpmath"]
+
+[project.scripts]
+gpucrunch = "gpucrunch.share:main"
+
+[project.urls]
+Repository = "https://github.com/lolamartini/gpucrunch"
+
+[tool.hatch.version]
+path = "src/gpucrunch/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "bench.py", "README.md", "LICENSE-MIT", "LICENSE-APACHE"]

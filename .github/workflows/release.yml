@@ -1,0 +1,38 @@
+name: Release
+# Publishes to PyPI when a GitHub release is published. PyPI trusts this workflow directly
+# (Trusted Publishing), so there is no token to store.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install build twine ".[test]"
+      - run: pytest -q
+      - name: The tag must match the version
+        run: test "$GITHUB_REF_NAME" = "v$(python -c 'import gpucrunch; print(gpucrunch.__version__)')"
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
