@@ -20,7 +20,7 @@ x = gpucrunch.words(["0.1", "2.5"], "qf128")
 gpucrunch.map(2, "y = sin(x[i]) / sqrt(x[i]);", inputs={"x": x}, real="qf128")
 ```
 
-It came out of a night when a dozen agents filled one laptop's CPU, memory and disk while its GPU sat idle.
+It came out of a night when a dozen agents filled one laptop's CPU, memory, and disk while its GPU sat idle.
 
 ## Install
 
@@ -49,7 +49,7 @@ The body is C++ (CUDA), run once for each `i` (a `u64`) from 0 to n-1. Turn `i` 
 
 - `inputs={"name": array}` gives the body lookup tables, `params={"name": 3}` scalars, and `helpers="..."` your own
   `__device__` functions.
-- `real` in the body is the type you choose. `+ - * /`, comparisons and `abs sqrt sin cos sincos exp log` work for all.
+- `real` in the body is the type you choose. `+ - * /`, comparisons, and `abs sqrt sin cos sincos exp log` work for all.
 - Work is cut into launches of about 0.15 s, because Windows resets a GPU that is busy for about 2 s. One `i` must
   therefore take well under a second: bound every loop.
 
@@ -114,7 +114,7 @@ elsewhere, such as a folder that every sandbox mounts.
 Tools only help if agents know about them. Put something like this in your `CLAUDE.md` or `AGENTS.md`:
 
 > Before heavy computing, run `gpucrunch status`. The same small calculation over many cases (searches, sweeps, Monte
-> Carlo, high precision) goes on the GPU with `gpucrunch.search`, `minimize`, `mean` or `map`. Run any other heavy job
+> Carlo, high precision) goes on the GPU with `gpucrunch.search`, `minimize`, `mean`, or `map`. Run any other heavy job
 > as `gpucrunch run --cpu N --mem GB -- <command>`, and ask for what it really needs.
 
 ## Related work
@@ -133,4 +133,4 @@ pytest
 The GPU tests are skipped where there is no NVIDIA GPU, which includes CI: run them on a real one before a release.
 
 The arithmetic was written for [Polartrace](https://github.com/lolamartini/polartrace), after the algorithms of Dekker,
-Knuth, and Hida, Li and Bailey. Licence: MIT or Apache-2.0, at your choice.
+Knuth, and Hida, Li, and Bailey. License: MIT or Apache-2.0, at your choice.

@@ -1,11 +1,11 @@
 // Extended-precision reals for CUDA, from Polartrace (https://github.com/lolamartini/polartrace:
 // crates/pt-gpu/src/wgsl/{eft,df64,qf128,pol}.wgsl,
-// crates/pt-core/src/hprec.rs). Licence: MIT OR Apache-2.0.
+// crates/pt-core/src/hprec.rs). License: MIT OR Apache-2.0.
 //
 //   df64   2 floats, ~48 bits (unit roundoff ~4e-15)
 //   qf128  4 floats, ~96 bits (unit roundoff ~1.3e-29)
 //
-// The algorithms are Dekker's, Knuth's and Hida-Li-Bailey's. They are only right when every
+// The algorithms are Dekker's, Knuth's, and Hida-Li-Bailey's. They are only right when every
 // operation is rounded as written: compile with -fmad=false (gpucrunch does). The one change from the
 // WGSL is two_prod, which uses an explicit fused multiply-add: the same exact result, faster.
 // Exponents are those of a float: magnitudes from ~1e-38 to ~3e38, and the low words lose bits once

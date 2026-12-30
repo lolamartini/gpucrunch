@@ -59,7 +59,7 @@ def _from_mpf(x):
 
 
 def words(values, real="qf128"):
-    """An array of df64 or qf128 from ints, floats, Fractions, decimal strings or mpmath numbers.
+    """An array of df64 or qf128 from ints, floats, Fractions, decimal strings, or mpmath numbers.
 
     A Python float brings its own error: words(["0.1"]) is 1/10 to 28 digits, words([0.1]) is not.
     """

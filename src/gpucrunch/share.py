@@ -1,4 +1,4 @@
-"""Take turns on one computer: CPU, memory, disk and GPU leases shared by every process.
+"""Take turns on one computer: CPU, memory, disk, and GPU leases shared by every process.
 
     gpucrunch status
     gpucrunch run --cpu 1 --mem 1 -- python3 search.py
@@ -6,7 +6,7 @@
     gpucrunch run --gpu -- python3 train.py
 
 A lease is a set of locked files (flock). The kernel frees a lock when the last process holding it
-ends, so a crashed or cancelled job never leaves the machine reserved, and there is no service to
+ends, so a crashed or canceled job never leaves the machine reserved, and there is no service to
 keep running. The files can be locked through a read-only mount, so sandboxes and containers on one
 machine can share them. Standard library only: this file also runs alone, `python3 share.py status`.
 
